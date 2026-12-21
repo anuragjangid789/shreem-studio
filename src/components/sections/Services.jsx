@@ -108,7 +108,13 @@ export default function Services({ onOpenContact }) {
                 <div key={service.id} className="service-card-outer">
                   <motion.button
                     type="button"
-                    onClick={() => onOpenContact(service.title)}
+                    onClick={() => {
+                      if (service.href) {
+                        window.open(service.href, '_blank', 'noopener,noreferrer');
+                      } else {
+                        onOpenContact(service.title);
+                      }
+                    }}
                     whileHover={{ y: -6 }}
                     whileTap={{ scale: 0.99 }}
                     transition={{ type: 'spring', stiffness: 350, damping: 25 }}

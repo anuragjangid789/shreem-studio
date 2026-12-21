@@ -51,6 +51,7 @@ export const SERVICES = [
     description: 'Bespoke vector art, editorial illustrations, and custom brand characters.',
     icon: 'Image',
     badgeIcon: 'Image',
+    href: 'https://www.behance.net/utvirajbhar',
   },
   {
     id: 'branding',
