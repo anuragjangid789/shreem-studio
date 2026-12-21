@@ -50,11 +50,30 @@ export default function HeroBrowserCarousel() {
     return () => clearInterval(timer);
   }, [isPaused]);
 
+  const handlePanEnd = (_, info) => {
+    setIsPaused(false);
+    const swipeThreshold = 35;
+    const velocityThreshold = 250;
+
+    if (info.offset.x < -swipeThreshold || info.velocity.x < -velocityThreshold) {
+      setActiveIndex((prev) => (prev + 1) % HERO_SLIDES.length);
+    } else if (
+      info.offset.x > swipeThreshold ||
+      info.velocity.x > velocityThreshold
+    ) {
+      setActiveIndex(
+        (prev) => (prev - 1 + HERO_SLIDES.length) % HERO_SLIDES.length
+      );
+    }
+  };
+
   return (
-    <div
+    <motion.div
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className="relative w-full h-[360px] sm:h-[420px] flex items-center justify-center select-none overflow-visible"
+      onPanStart={() => setIsPaused(true)}
+      onPanEnd={handlePanEnd}
+      className="relative w-full h-[360px] sm:h-[420px] flex items-center justify-center select-none overflow-visible touch-pan-y cursor-grab active:cursor-grabbing"
     >
       {HERO_SLIDES.map((slide, idx) => {
         const offset = getCircularOffset(idx, activeIndex, HERO_SLIDES.length);
@@ -127,6 +146,6 @@ export default function HeroBrowserCarousel() {
           </motion.div>
         );
       })}
-    </div>
+    </motion.div>
   );
 }

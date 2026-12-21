@@ -1,11 +1,10 @@
 import { motion } from 'framer-motion';
-import { Instagram, Linkedin } from 'lucide-react';
+import { Instagram } from 'lucide-react';
 import { NAV_LINKS } from '../../data/siteContent';
 import shreemLogo from '../../assets/SHREEM LOGO.png';
 
 const SOCIAL_LINKS = [
   { id: 'instagram', label: 'Instagram', icon: Instagram, href: '#instagram' },
-  { id: 'linkedin', label: 'LinkedIn', icon: Linkedin, href: '#linkedin' },
 ];
 
 export default function Footer({ onScrollTo, onOpenWork }) {

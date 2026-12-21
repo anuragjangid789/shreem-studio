@@ -59,12 +59,12 @@ export default function Hero({ onScrollTo }) {
     <section
       id="home"
       ref={containerRef}
-      className="relative z-10 pt-8 sm:pt-12 pb-10 sm:pb-14"
+      className="relative z-10 pt-2 sm:pt-8 lg:pt-12 pb-10 sm:pb-14"
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
-          {/* Left Copy Column */}
-          <div className="lg:col-span-6 space-y-6">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-12 items-center">
+          {/* Left Copy Column (bottom on mobile, left on desktop) */}
+          <div className="order-2 lg:order-1 lg:col-span-6 space-y-6">
             {/* Eyebrow */}
             <div className="hero-eyebrow">
               <span className="text-xs font-semibold uppercase tracking-[0.12em] text-burgundy">
@@ -93,11 +93,12 @@ export default function Hero({ onScrollTo }) {
             </p>
 
             {/* CTA Row */}
-            <div className="hero-fade-up flex flex-wrap items-center gap-4 pt-1">
+            <div className="hero-fade-up flex flex-nowrap items-center gap-2.5 sm:gap-4 pt-1">
               <Button
                 variant="primary"
                 size="lg"
-                icon={<ArrowRight className="w-4 h-4" />}
+                className="whitespace-nowrap px-4 py-2.5 text-xs sm:px-7 sm:py-3.5 sm:text-sm"
+                icon={<ArrowRight className="w-3.5 h-3.5 sm:w-4 sm:h-4" />}
                 onClick={() => onScrollTo('#services')}
               >
                 Explore Our Services
@@ -106,9 +107,10 @@ export default function Hero({ onScrollTo }) {
               <Button
                 variant="outline"
                 size="lg"
+                className="whitespace-nowrap px-4 py-2.5 text-xs sm:px-7 sm:py-3.5 sm:text-sm"
                 icon={
-                  <span className="w-5 h-5 rounded-full bg-burgundy text-white inline-flex items-center justify-center">
-                    <Play className="w-2.5 h-2.5 fill-current ml-0.5" />
+                  <span className="w-4 h-4 sm:w-5 sm:h-5 rounded-full bg-burgundy text-white inline-flex items-center justify-center">
+                    <Play className="w-2 h-2 sm:w-2.5 sm:h-2.5 fill-current ml-0.5" />
                   </span>
                 }
                 onClick={() => onScrollTo('#work')}
@@ -118,8 +120,8 @@ export default function Hero({ onScrollTo }) {
             </div>
           </div>
 
-          {/* Right Visual Column: Fanned Card Carousel */}
-          <div className="lg:col-span-6 relative mt-4 lg:mt-0">
+          {/* Right Visual Column: Fanned Card Carousel (top on mobile, right on desktop) */}
+          <div className="order-1 lg:order-2 lg:col-span-6 relative">
             <div className="hero-image-frame">
               <HeroBrowserCarousel />
             </div>

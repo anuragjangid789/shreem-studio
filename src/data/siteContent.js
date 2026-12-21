@@ -37,6 +37,7 @@ export const SERVICES = [
     description: 'Custom responsive websites, web apps, and high-converting landing pages.',
     icon: 'Code2',
     badgeIcon: 'Globe',
+    href: 'https://anurag-jangid.netlify.app/',
   },
   {
     id: 'graphics',
